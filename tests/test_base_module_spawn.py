@@ -281,4 +281,4 @@ async def test_one_shot_callable_raises():
 async def test_entity_periodic_without_context_raises_at_call():
     m = Mod(bus=FakeBus(), clock=None)
     with pytest.raises(RuntimeError):
-        m.spawn(lambda: _none(), name="p", every_s=0.1, clock="entity")
+        m.spawn(_none, name="p", every_s=0.1, clock="entity")

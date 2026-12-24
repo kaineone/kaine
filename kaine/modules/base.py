@@ -446,7 +446,7 @@ class BaseModule(ABC):
                                 self._stopped.wait(), timeout=every_s
                             )
                         except asyncio.TimeoutError:
-                            pass
+                            pass  # the interval is over: run again
                     else:
                         deadline = entity_clock.now() + every_s  # type: ignore[union-attr]
                         while not self._stopped.is_set():
@@ -466,7 +466,7 @@ class BaseModule(ABC):
                                     self._stopped.wait(), timeout=wait
                                 )
                             except asyncio.TimeoutError:
-                                pass
+                                pass  # not stopped: check the entity clock again
             finally:
                 _current_tick.reset(token)
 
@@ -544,7 +544,7 @@ class BaseModule(ABC):
                         try:
                             await asyncio.wait_for(self._stopped.wait(), timeout=0.5)
                         except asyncio.TimeoutError:
-                            pass
+                            pass  # not stopped: read again
                         continue
 
                     for entry_id, event in batch:
@@ -578,7 +578,7 @@ class BaseModule(ABC):
                                 self._stopped.wait(), timeout=idle_s
                             )
                         except asyncio.TimeoutError:
-                            pass
+                            pass  # not stopped: look for new entries
             finally:
                 _current_tick.reset(token)
 
