@@ -56,7 +56,7 @@ Groups land in this order: 0, then 5.1, then 1, 2, 3, 4, then the rest of 5, the
 ## 6. Typed config (D8, D9)
 
 - [ ] 6.1 `kaine/config_model.py` `ConfigBase`; the nine existing sub-feature dataclasses inherit it
-- [ ] 6.2 `SalienceConfig`; the key-parity test between `kaine.toml` sections and dataclass fields
+- [ ] 6.2 `SalienceConfig`, with the published values that sit outside its two levels listed (D9); the key-parity test between `kaine.toml` sections and dataclass fields
 - [ ] 6.3 to 6.n Migrate factories in batches of three or four modules
 
 ## 7. Versioned state (D10) (second review)

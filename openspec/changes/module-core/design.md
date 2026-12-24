@@ -115,7 +115,7 @@ Order of work:
 
 ### D9. Salience levels move into one table unchanged; the scale is a later decision
 
-`SalienceConfig(baseline, alert)` is embedded in every module config, validated to 0–1, and the values stay exactly as shipped. world_model's nested `[world_model.salience]` table is read through a legacy alias. A shared scale would decide which module wins access, and moving to precision-weighted error as the common currency (Feldman and Friston 2010) or a calibrated tiering is a science change with its own proposal and adversarial review. This change only makes the current values visible in one place.
+`SalienceConfig(baseline, alert)` is embedded in every module config, validated to 0–1, and the values stay exactly as shipped. Some published values sit outside that pair: planning's `timeout_salience` (a third, optional field), affect's recurring drive events (the drive's own value), the embodiment adapter's per-kind table and the literals in `perceptual_locus`. Task 6.2 lists them, so the table does not claim to be complete when it is not. world_model's nested `[world_model.salience]` table is read through a legacy alias. A shared scale would decide what reaches the workspace, which is a science change with its own proposal and adversarial review (`shared-salience-scale`). Two facts bear on it. The predictive processors already divide their error by its recent mean, a local stand-in for precision (Feldman and Friston 2010). A precision weight across sources, inside the workspace, was built and removed in October (`2026-10-18-local-precision-global-gain`), because it kept perception below the access threshold. This change only makes the current values visible in one place.
 
 ### D10. Saved state is wrapped and versioned; old bundles still restore
 
@@ -148,6 +148,6 @@ kimi-k3's gap analysis (recorded in `review.md`) led to these rules:
 ## Operator answers (2026-12-24)
 
 1. **`audition.perception` (D3): rename, with an alias, and rename the module too.** The new name should say what the module does, as `vision` and `interoception` do. Tracked in `hearing-module-name`.
-2. **The shared salience scale (D9): design it now, build it later.** The research and proposal run alongside this change. No code lands until the shared predictive unit (group 5) and `SalienceConfig` (6.2) are on `main`, and the scale is settled before the module-addition study.
+2. **The shared salience scale (D9): design it now, build it later.** The proposal is `shared-salience-scale`. No code lands until the shared predictive unit (group 5) and `SalienceConfig` (6.2) are on `main`, and the scale is settled before the module-addition study.
 
 The operator also put this change ahead of the rest of `latent-content-privacy`. That port resumes with its module-state strip (its task 2.3), which group 7 needs.
