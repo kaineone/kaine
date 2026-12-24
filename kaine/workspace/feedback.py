@@ -39,26 +39,27 @@ import numpy as np
 
 from kaine.bus.schema import Event
 from kaine.cycle.types import WorkspaceSnapshot
+from kaine.module_names import AUDITION, INTEROCEPTION, SEQUENCE, VISION
 
 if TYPE_CHECKING:
     from kaine.workspace.content import ContentLevel
 
 FEEDBACK_ARMS: tuple[str, ...] = ("off", "head_only", "head_gain", "full", "matched_random")
-PROCESSORS: tuple[str, ...] = ("vision", "audition", "interoception")
+PROCESSORS: tuple[str, ...] = (VISION, AUDITION, INTEROCEPTION)
 REPORT_TYPES: dict[str, str] = {
-    "vision": "vision.report",
-    "audition": "audition.perception",
-    "interoception": "interoception.report",
+    VISION: "vision.report",
+    AUDITION: "audition.perception",
+    INTEROCEPTION: "interoception.report",
 }
-SEQUENCE_SOURCE = "sequence"
+SEQUENCE_SOURCE = SEQUENCE
 SEQUENCE_REPORT_TYPE = "sequence.report"
 SEQUENCE_PREDICTION_KEY = "predicted_next_feature_vector"
 SEQUENCE_PREDICTION_DIM = 24
 FEEDBACK_KEY = "workspace_feedback"
 LATENT_KEYS: dict[str, str] = {
-    "vision": "latent",
-    "audition": "latent",
-    "interoception": "latent",
+    VISION: "latent",
+    AUDITION: "latent",
+    INTEROCEPTION: "latent",
 }
 ALLOWED_KEYS: frozenset[str] = frozenset({
     "enabled", "arm", "pi_min", "pi_max", "disagreement_threshold",

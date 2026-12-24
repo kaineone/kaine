@@ -43,10 +43,11 @@ import random
 from typing import Any, Callable, Optional, Sequence
 
 from kaine.cycle.types import WorkspaceSnapshot
+from kaine.module_names import AFFECT
 from kaine.workspace.action_selection import ACT, Intent
 
 STIMULUS_EFFECTOR = "stimulus"
-AFFECT_SOURCE = "affect"
+AFFECT_SOURCE = AFFECT
 AFFECT_DRIVE_TYPE = "affect.drive"
 TRIGGER_DRIVES = frozenset({"boredom", "restlessness"})
 #: Actions stage M never draws. ``pause`` holds one frame and silence, so a pause

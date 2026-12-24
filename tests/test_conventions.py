@@ -23,7 +23,7 @@ _SERVICE = {
     "write_open": "kaine.state_io.write_json_atomic",
     "raw_task": "BaseModule.spawn (module-core D6)",
     "type_literal": "kaine/bus/event_types.py (module-core D3)",
-    "source_literal": "kaine/modules/names.py (module-core D3)",
+    "source_literal": "kaine/module_names.py (module-core D3)",
 }
 
 
@@ -284,7 +284,6 @@ BASELINE: dict[tuple[str, str], int] = {
     ("kaine/modules/world_model/module.py", "clock"): 1,
     ("kaine/modules/world_model/module.py", "raw_task"): 1,
     ("kaine/modules/world_model/module.py", "type_literal"): 3,
-    ("kaine/workspace/regulation_bias.py", "source_literal"): 1,
 }
 
 
