@@ -16,7 +16,15 @@ This page is what a module must provide to fit the rest of KAINE, and how. Read 
 - `restart()` and `holds_external_resources()` let the supervisor restart a module in place. Override them when the module holds a model, a device or a client.
 - `relieves_drives` names the drives the module's activity relieves. `lockstep_capable = False` opts the module out of lockstep ticks.
 
-**Specified.** Background work starts with `self.spawn(coro, name=..., every_s=...)`, never `asyncio.create_task`. That way the module's health counts the task, shutdown stops it, and lockstep tracks it. Reading another module's stream goes through `self.subscribe(stream, handler, cursor_key=...)`, which owns the cursor and saves it with the module's state.
+**Adopting.** Background work starts with `self.spawn(...)`, never `asyncio.create_task`. That way shutdown stops it, and a failure is logged and counted in the module's health.
+
+- `spawn(coro, name=...)` runs a coroutine once. Inside a tick it holds back `tick_done` until it ends; pass `track=False` for work meant to outlive the tick.
+- `spawn(fn, name=..., every_s=...)` calls `fn` at once and then after each interval, on entity time or, with `clock="wall"`, on real time.
+- `on_error="log"` logs a failure without marking the module failed.
+
+Don't append a one-shot task to `self._tasks` yourself. The supervisor reads any finished task there as a crash.
+
+Reading another module's stream goes through `await self.subscribe(stream, handler, cursor_key=...)`, which owns the cursor. It starts at the newest entry. With `resume=True` the cursor is saved with the module's state, and a module that overrides `serialize` or `deserialize` must then call the base method too.
 
 ## Publishing
 

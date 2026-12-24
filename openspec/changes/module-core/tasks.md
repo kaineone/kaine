@@ -30,7 +30,7 @@ Groups land in this order: 0, then 5.1, then 1, 2, 3, 4, then the rest of 5, the
 
 - [x] 3.1 `BaseModule.publish(..., drive_oscillator=True)`; the language module's aggregate speech event goes through it; raw-publish baseline to zero (Fabro run `01M81ESS58YVVGES8Q065F4KYR`)
 - [x] 3.2 `ModuleContext` and `BaseModule.attach_context`; the registry attaches one per module before `initialize()`; tests that every booted module has the cycle's clock and that reading an unattached context raises
-- [ ] 3.3 `BaseModule.spawn` and `subscribe`, with tests for stop, exception logging, tick tracking, and cursor save and restore
+- [x] 3.3 `BaseModule.spawn` and `subscribe`, with tests for stop, exception logging, tick tracking, and cursor save and restore
 - [ ] 3.4 `health_extra()` and `external_dependencies`; the supervisor's health view shows each dependency
 - [ ] 3.4a Declare dependencies and report them: audition (speech-to-text), vocal (text-to-speech), language (chat client), episodic memory (Qdrant), world model (backend), sleep (trainer)
 - [ ] 3.5 The default JSONL sink applies `strip_latent` with a named opt-out (absorbs `latent-content-privacy` 1.2 and 1.3; G2-2 Fabro run `01M81ESS1RXQK37ZK05JSAMM1D` does the writer part) (second review)
