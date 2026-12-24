@@ -16,11 +16,19 @@ Boot SHALL attach a `ModuleContext` to every module before `initialize()`, holdi
 - **THEN** the written line holds neither key at any depth
 
 ### Requirement: Background work is started through spawn
-`BaseModule.spawn` SHALL register every task it starts with the module, SHALL stop periodic work when the module stops, SHALL log a task's exception with the module and task name, and SHALL track the task for the current tick when started inside a tick.
+`BaseModule.spawn` SHALL register every task it starts with the module, SHALL stop all of it when the module stops, and SHALL log a task's exception with the module and task name. One-shot work that finishes normally SHALL NOT make the supervisor judge the module dead. One-shot work started inside a tick SHALL be tracked for that tick unless the caller passes `track=False`. Periodic work SHALL NOT be tracked.
 
 #### Scenario: A failing background task is visible to health
 - **WHEN** a task started with `spawn` raises
 - **THEN** the exception is logged with the module and task name and `health()` counts the task as failed
+
+#### Scenario: A finished job does not look like a crash
+- **WHEN** one-shot work started with `spawn` returns normally while the module is running
+- **THEN** the supervisor assesses the module as alive
+
+#### Scenario: Periodic work holds while entity time is stopped
+- **WHEN** the entity clock's scale is 0 and a module has periodic work on the entity clock
+- **THEN** the work does not run, and its loop does not spin
 
 #### Scenario: Periodic work stops with the module
 - **WHEN** a module with periodic work started by `spawn(..., every_s=1.0)` is shut down

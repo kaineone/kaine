@@ -63,7 +63,7 @@ The envelope gains `payload_version: Optional[int] = None`. None means version 1
 - `alert`: a threshold crossing;
 - `intent`: a request to act.
 
-Renaming `audition.perception` to `audition.report` is left for the operator, with an alias period like the module-name rename's.
+`audition.perception` is renamed with its module. The operator decided on 2026-12-24 that the module's own name is the discrepancy: "audition" is the last of the Latin-sounding module names. The module becomes `hearing` and the event `hearing.report`, with aliases, in the separate change `hearing-module-name`. That change lands before group 4, so the event registry records the final name.
 
 ### D4. The ratchet grows; ruff stays as it is
 
@@ -83,8 +83,11 @@ Instead, `BaseModule.attach_context(ctx)` mirrors `attach_oscillator`. The regis
 
 ### D6. `spawn`, `subscribe` and `health_extra` live on `BaseModule`
 
-- `spawn(coro, *, name, every_s=None, clock="entity")` registers the task in `self._tasks`. With `every_s` it runs the coroutine periodically until `_stopped`, on the entity clock by default, or on real time with `clock="wall"` for infrastructure loops such as health pollers and client reconnects. It logs exceptions with the module and task name. Inside a tick context it also calls `track()`. The ratchet gains a `raw_task` kind for `asyncio.create_task` in module code.
-- `subscribe(stream, handler, *, cursor_key)` reads with the last-scanned-id rule from the `event-bus` spec. Its cursor goes into the module's saved state under `cursors`.
+- `spawn(work, *, name, every_s=None, clock="entity", on_error="fail", track=True)` starts background work and logs its exceptions with the module and task name. The ratchet gains a `raw_task` kind for `asyncio.create_task` in module code.
+  - **One-shot work** (`work` is a coroutine) is held apart from `self._tasks` while it runs. `Supervisor.assess` marks a module dead when any task in `self._tasks` has finished while the module is not stopping, even when it finished normally, so a completed one-shot there would freeze the entity. Work that raises is moved into `self._tasks`, where `health()` and the supervisor see it.
+  - **Periodic work** (`every_s`, and `work` is a callable) runs in a loop task in `self._tasks` until `_stopped`, on the entity clock by default, or on real time with `clock="wall"` for infrastructure loops such as health pollers and client reconnects. At time scale 0 and in lockstep `EntityClock.sleep` returns at once, so the loop waits against `clock.now()` instead of sleeping.
+  - Inside a tick, one-shot work is also passed to `track()`, which delays `tick_done` until it ends. `track=False` is for work that outlives the tick. Loops are never tracked, because they never end.
+- `subscribe(stream, handler, *, cursor_key, resume=False, origin="tail")` reads with the last-scanned-id rule from the `event-bus` spec. The cursor moves to an entry before its handler runs, so no entry is handled twice after a restart. Only a `resume=True` subscription saves its cursor.
 - `health_extra()` returns a dict that `health()` merges in. A ClassVar `external_dependencies: tuple[str, ...]` names what a module needs (for example `("stt",)`), so the supervisor can show each dependency.
 - `publish(..., drive_oscillator=True)` is the one publish path. A ratchet entry keeps raw publishes at zero.
 
@@ -124,7 +127,7 @@ kimi-k3's gap analysis (recorded in `review.md`) led to these rules:
 
 - **Clock migration keeps each site's meaning.** Each batch that moves module code to `self.context` classifies every clock call it touches as cognitive or infrastructure, in a table in the PR. A call that reads real time today moves to `clock.wall()` unless the classification shows it times a cognitive process. Each re-timed site gets a test under freeze and dilation. Without this, a timeout or decay that runs during a freeze today would freeze, which changes behaviour.
 - **Cursor behaviour is stated before `subscribe` replaces it.** Each consumer moved to `subscribe` states its current restart behaviour (resume, start fresh, or rescan), and the new code reproduces it. Saved cursors live under the reserved key `_cursors`, so they cannot collide with a module's own keys.
-- **`spawn` keeps failures visible.** A task started by `spawn` that raises is counted as failed in `health()`, which the supervisor already restarts on. Log-and-continue applies only to periodic work that declares `on_error="log"`.
+- **`spawn` keeps failures visible.** A task started by `spawn` that raises is counted as failed in `health()`, which the supervisor already restarts on. Log-and-continue applies only to work that declares `on_error="log"`: periodic work, or a one-shot whose failure today does not stop the module, so that migrating it does not turn a logged error into a freeze.
 - **Operator config is warned, not refused, for one release.** A value in an operator file that fails a dataclass bound logs a warning and is used, for one release, with a note in the release record. Shipped values must pass from the start.
 - **The undefined-error default is named and tested.** The three processors read `last_error_defined` with a default of True. All three set the flag today, so the default never applies, and migrating to `PredictionResult` removes it without changing any output. The golden harness includes skipped, NaN and first-reading cases, so a regression on those branches shows in the digest.
 - **Golden digests are recorded first.** Task 5.1 runs before any group touches the processors, and the three processor modules are excluded from the `self.context` batches until their own migration lands.
@@ -142,7 +145,9 @@ kimi-k3's gap analysis (recorded in `review.md`) led to these rules:
 - **Pydantic payload models could drift from producers.** The contract test builds payloads with each producer's own code (D2).
 - **The state envelope touches preservation.** A failed restore is the worst outcome. `load_state` never raises on an unknown version: it keeps the raw state, refuses the module's restore, and reports it.
 
-## Open questions for the operator
+## Operator answers (2026-12-24)
 
-1. Rename `audition.perception` to `audition.report` with an alias period, or keep it permanently (D3)? This change keeps it either way; a rename would be its own change.
-2. Should the shared salience scale become its own proposal now, or after the module-addition study (D9)?
+1. **`audition.perception` (D3): rename, with an alias, and rename the module too.** The new name should say what the module does, as `vision` and `interoception` do. Tracked in `hearing-module-name`.
+2. **The shared salience scale (D9): design it now, build it later.** The research and proposal run alongside this change. No code lands until the shared predictive unit (group 5) and `SalienceConfig` (6.2) are on `main`, and the scale is settled before the module-addition study.
+
+The operator also put this change ahead of the rest of `latent-content-privacy`. That port resumes with its module-state strip (its task 2.3), which group 7 needs.
