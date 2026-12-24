@@ -15,7 +15,7 @@ digraph Feature {
 
     fixup [label="Fixup", prompt="@prompts/fixup.md", model="beam", provider="ollama", reasoning_effort="high", timeout="3600s", max_visits=5]
 
-    review [label="Review", prompt="@prompts/review.md", model="kimi-k3", provider="ollama", reasoning_effort="high", timeout="1800s", max_visits=3]
+    review [label="Review", prompt="@prompts/review.md", model="beam", provider="ollama", reasoning_effort="high", timeout="1800s", max_visits=3]
 
     verdict [label="Verdict", shape=parallelogram, max_retries=0, max_visits=3,
              script="cat .factory/review.md 2>&1; grep -q '^VERDICT: PASS' .factory/review.md"]
