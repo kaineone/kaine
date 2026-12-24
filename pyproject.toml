@@ -58,7 +58,7 @@ vision = [
     "opencv-python-headless>=5.0.0.93,<6",
     "transformers>=5.21.0,<6",
     "Pillow>=13.0.0,<14",
-    "av>=18.1.0,<19",  # PyAV — playlist-video decode by presentation timestamp (PlaylistSource)
+    "av>=18.1.1,<19",  # PyAV — playlist-video decode by presentation timestamp (PlaylistSource)
 ]
 full = [
     "kaine[core,memory,memory-edge,dashboard,nvidia,vision,audio,reasoning,worldmodel,oscillator,internvideo]",
@@ -96,7 +96,7 @@ audio = [
     # In-memory prosody extraction for audition.prosody (ISC licence).
     # Required only if [audition].prosody_enabled = true. Lazy-imported.
     "librosa>=0.11.0,<1",
-    "av>=18.1.0,<19",  # PyAV — playlist-audio track decode for the perception feed (PlaylistAudioStream)
+    "av>=18.1.1,<19",  # PyAV — playlist-audio track decode for the perception feed (PlaylistAudioStream)
 ]
 # Temporally-native InternVideo-Next clip encoder for the vision module
 # (topos-temporal-video-encoder). Required only when
