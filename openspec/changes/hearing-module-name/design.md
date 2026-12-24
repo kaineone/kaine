@@ -1,5 +1,21 @@
 # Design: hearing module name
 
+## Survey
+
+Measured on `main` at `93ea41062` with a dry run of `tools/maintainer/rename_modules.py` and a table holding one extra row, `audition` to `hearing`. Nothing was written.
+
+| Scope | Files moved | Files changed | Replacements | Name collisions | Undecided matches |
+| --- | --- | --- | --- | --- | --- |
+| identifiers | 88 | 219 | 1610 | 4 | 0 |
+| keys | 6 | 368 | 2052 | 5 | 0 |
+| operator | 0 | 31 | 69 | 0 | 0 |
+| persisted | 0 | 4 | 4 | 0 | 0 |
+| prose | 1 | 207 | 624 | 0 | 0 |
+
+Scopes overlap, so a file can count in more than one row. All nine collisions are uses of `hearing` for the developmental hearing band (D6): `kaine/boot/perception_feed.py`, `kaine/cycle/__main__.py` and five test files. The dry run has no rule for D2's `hearing.report` or D7's quotations yet, so the counts will move slightly.
+
+The keys scope also renames the capabilities `audition-predictive` and `audition-prosody`, and the matching delta folders in `attention-driven-audition` and `latent-content-privacy`.
+
 ## Decisions
 
 ### D1. The name is `hearing`
@@ -48,7 +64,7 @@ A record written before the rename, or replayed from an old bundle, still says `
 
 ### D6. Existing uses of "hearing" keep their names
 
-The word already names one other thing: the filter that widens what the entity hears during development. That covers the hearing band, the hearing stage, `[perception_feed.stimulus_source.hearing]`, `hearing_stage.json` and the `hearing` field in the maturation diagnostics. These describe the development of the same sense and stay as they are. The codemod's collision check lists every file where the new name is already bound, and each case is decided in the first PR and recorded in the table.
+The word already names one other thing: the filter that widens what the entity hears during development. That covers the hearing band, the hearing stage, `[perception_feed.stimulus_source.hearing]`, `hearing_stage.json` and the `hearing` field in the maturation diagnostics. These describe the development of the same sense and stay as they are. The nine collisions in the survey are all this use. Each is decided in the first PR and recorded in the table.
 
 ### D7. "Audition" in cited titles and quotations stays
 
