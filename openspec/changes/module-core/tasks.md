@@ -7,7 +7,7 @@ Groups land in this order: 0, then 5.1, then 1, 2, 3, 4, then the rest of 5, the
 - [x] 0.1 This proposal, design, tasks, spec deltas and `review.md` (lead review and kimi-k3 gap analysis recorded)
 - [x] 0.2 `docs/02-architecture/module-contract.md` (D1), with each item marked in force, adopting or specified (D11)
 - [x] 0.3 `docs/02-architecture/README.md`: say the envelope is typed and payloads follow the registry (D2), instead of "typed events"
-- [ ] 0.4 Operator answers to the two open questions in the design
+- [x] 0.4 Operator answers to the two open questions in the design (2026-12-24, recorded there)
 
 ## 5.1 first. Golden digests (D7, D11)
 
@@ -56,7 +56,7 @@ Groups land in this order: 0, then 5.1, then 1, 2, 3, 4, then the rest of 5, the
 ## 6. Typed config (D8, D9)
 
 - [ ] 6.1 `kaine/config_model.py` `ConfigBase`; the nine existing sub-feature dataclasses inherit it
-- [ ] 6.2 `SalienceConfig`; the key-parity test between `kaine.toml` sections and dataclass fields
+- [ ] 6.2 `SalienceConfig`, with the published values that sit outside its two levels listed (D9); the key-parity test between `kaine.toml` sections and dataclass fields
 - [ ] 6.3 to 6.n Migrate factories in batches of three or four modules
 
 ## 7. Versioned state (D10) (second review)
