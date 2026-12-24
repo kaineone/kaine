@@ -34,6 +34,7 @@ from typing import Any, Iterable, Optional, Protocol, runtime_checkable
 
 from kaine.bus.schema import OPERATOR_SOURCES
 from kaine.cycle.types import WorkspaceSnapshot
+from kaine.module_names import AUDITION, LANGUAGE
 from kaine.security.intent_signing import IntentSigner
 
 log = logging.getLogger(__name__)
@@ -66,13 +67,13 @@ PROPOSAL_OUTCOME_TYPE = "action_selection.proposal_outcome"
 
 # The source/type of a user-communication event the default policy is disposed
 # to answer (a transcribed utterance heard by the ears).
-USER_COMMUNICATION_SOURCE = "audition"
+USER_COMMUNICATION_SOURCE = AUDITION
 USER_COMMUNICATION_TYPE = "audition.transcription"
 
 # The entity's own speech — never something to "respond" to. Both external
 # (TTS-bound) and internal (private monologue) speech carry source "language";
 # the event type distinguishes the channel a given output was realized on.
-OWN_EXTERNAL_SPEECH_SOURCE = "language"
+OWN_EXTERNAL_SPEECH_SOURCE = LANGUAGE
 OWN_EXTERNAL_SPEECH_TYPE = "external_speech"
 OWN_INTERNAL_SPEECH_TYPE = "internal_speech"
 

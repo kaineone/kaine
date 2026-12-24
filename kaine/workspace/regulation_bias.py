@@ -17,6 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from kaine.bus.event_types import AFFECT_REGULATION, AFFECT_STATE
 from kaine.bus.schema import Event
+from kaine.module_names import AFFECT
 
 
 class RegulationBias:
@@ -45,7 +46,7 @@ class RegulationBias:
         a new target.
         """
         for _entry_id, event in events:
-            if event.source != "affect":
+            if event.source != AFFECT:
                 continue
             if event.type == AFFECT_STATE:
                 payload = event.payload if isinstance(event.payload, dict) else {}

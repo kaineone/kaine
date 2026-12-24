@@ -47,6 +47,7 @@ from typing import Callable, Iterable, Optional
 
 from kaine.cycle.types import WorkspaceSnapshot
 from kaine.faithful.templates import felt_drive_phrase
+from kaine.module_names import AFFECT
 from kaine.workspace.action_selection import (
     OWN_EXTERNAL_SPEECH_SOURCE,
     OWN_EXTERNAL_SPEECH_TYPE,
@@ -58,7 +59,7 @@ from kaine.workspace.action_selection import (
 )
 
 # The drive-crossing events the affect module publishes.
-AFFECT_DRIVE_SOURCE = "affect"
+AFFECT_DRIVE_SOURCE = AFFECT
 AFFECT_DRIVE_TYPE = "affect.drive"
 
 # Drive → intent-kind mapping (conservative v1; see module docstring).

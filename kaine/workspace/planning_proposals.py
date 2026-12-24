@@ -20,6 +20,7 @@ from typing import Callable, Optional
 from kaine.cycle.types import WorkspaceSnapshot
 from kaine.faithful.felt import felt_event_phrase
 from kaine.faithful.templates import felt_drive_phrase
+from kaine.module_names import AFFECT, PLANNING
 from kaine.workspace.action_selection import (
     OWN_EXTERNAL_SPEECH_SOURCE,
     OWN_EXTERNAL_SPEECH_TYPE,
@@ -36,12 +37,12 @@ from kaine.workspace.action_selection import (
 log = logging.getLogger(__name__)
 
 # The planning module → the action selection module event contract.
-PLANNING_SOURCE = "planning"
+PLANNING_SOURCE = PLANNING
 PLANNING_PROPOSAL_TYPE = "planning.proposal"
 
 # Drive summary helpers are mirrored here so this module stays independent of
 # kaine.workspace.drive_policy (the drive policy already imports from the action selection module).
-AFFECT_DRIVE_SOURCE = "affect"
+AFFECT_DRIVE_SOURCE = AFFECT
 AFFECT_DRIVE_TYPE = "affect.drive"
 
 
@@ -374,7 +375,7 @@ class PlanningProposalSource:
             self._record_outcome(proposal_event, "realized", realized=True)
             return inner_intents + [
                 Intent(
-                    kind=kind, about=about, entry_id=entry_id, origin="planning",
+                    kind=kind, about=about, entry_id=entry_id, origin=PLANNING,
                     about_kind=about_kind,
                 )
             ]
@@ -388,7 +389,7 @@ class PlanningProposalSource:
             self._last_at[REST] = rest_now
             self._record_outcome(proposal_event, "forwarded", realized=False)
             return inner_intents + [
-                Intent(kind=REST, about="rest", origin="planning", proposal_id=proposal_id)
+                Intent(kind=REST, about="rest", origin=PLANNING, proposal_id=proposal_id)
             ]
 
         # Unknown proposal kind: treat as disabled.
