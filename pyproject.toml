@@ -16,7 +16,7 @@ dependencies = [
     "pydantic>=2.14.2,<3",
     "psutil>=7.2.2,<8",
     "numpy>=2.4.6,<3",
-    "httpx>=0.28.1,<1",
+    "httpx>=0.29.0,<1",
     # AES-256-GCM encryption-at-rest for persisted cognitive state
     # (kaine/security/crypto.py). Imported lazily, only when
     # [security.state_encryption].enabled = true.
